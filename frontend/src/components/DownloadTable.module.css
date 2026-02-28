@@ -1,0 +1,106 @@
+.tableContainer {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.tableTitle {
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+    padding: 32px 32px 8px 32px;
+    margin: 0;
+}
+
+.tableSubtext {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.7);
+    padding: 0 32px 24px 32px;
+    margin: 0;
+}
+
+.tabBar {
+    display: flex;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    padding: 0 16px;
+}
+
+.tabBtn {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 16px;
+    font-weight: 600;
+    padding: 16px 24px;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.tabBtn:hover {
+    color: #fff;
+}
+
+.tabBtn.activeTab {
+    color: #fff;
+}
+
+.tabBtn.activeTab::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary-glow);
+    box-shadow: 0 -2px 10px rgba(0, 255, 157, 0.5);
+}
+
+.tableWrapper {
+    padding: 16px 32px 32px 32px;
+    overflow-x: auto;
+}
+
+.downloadTable {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.downloadTable th {
+    color: #a1a1aa;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 16px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.downloadTable td {
+    padding: 20px 8px;
+    color: #fff;
+    font-size: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.downloadTable tr:last-child td {
+    border-bottom: none;
+}
+
+.downloadLink {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.downloadLink:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-shadow: 0 0 10px var(--primary-glow);
+}

@@ -1,0 +1,176 @@
+.toggleContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 32px;
+    transition: all 0.5s ease;
+}
+
+.toggleContainer.active {
+    background: rgba(0, 255, 157, 0.03);
+    border-color: rgba(0, 255, 157, 0.3);
+    box-shadow: 0 0 50px rgba(0, 255, 157, 0.1), inset 0 0 30px rgba(0, 255, 157, 0.05);
+}
+
+.toggleContainer.inactive {
+    background: rgba(255, 51, 102, 0.03);
+    border-color: rgba(255, 51, 102, 0.3);
+    box-shadow: 0 0 50px rgba(255, 51, 102, 0.1), inset 0 0 30px rgba(255, 51, 102, 0.05);
+}
+
+.statusDisplay {
+    text-align: center;
+    z-index: 2;
+    margin-bottom: 40px;
+}
+
+.statusDot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin: 0 auto 16px auto;
+    transition: all 0.5s ease;
+}
+
+.active .statusDot {
+    background: var(--primary);
+    box-shadow: 0 0 20px var(--primary-glow);
+}
+
+.inactive .statusDot {
+    background: #ff3366;
+    box-shadow: 0 0 20px rgba(255, 51, 102, 0.5);
+}
+
+.statusText {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin: 0 0 12px 0;
+    transition: all 0.5s ease;
+}
+
+.active .statusText {
+    color: #fff;
+    text-shadow: 0 0 20px var(--primary-glow);
+}
+
+.inactive .statusText {
+    color: #a1a1aa;
+}
+
+.statusSubtext {
+    font-size: 15px;
+    color: #a1a1aa;
+    margin: 0;
+    max-width: 400px;
+}
+
+.active .statusSubtext {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Switch Styling */
+.toggleSwitch {
+    width: 140px;
+    height: 70px;
+    border-radius: 35px;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    padding: 6px;
+}
+
+.switchOff {
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8), 0 0 0 2px rgba(255, 51, 102, 0.3);
+}
+
+.switchOn {
+    background: rgba(0, 255, 157, 0.1);
+    box-shadow: inset 0 0 20px rgba(0, 255, 157, 0.2), 0 0 0 2px rgba(0, 255, 157, 0.5);
+}
+
+.toggleThumb {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.switchOff .toggleThumb {
+    background: #a1a1aa;
+    transform: translateX(0);
+}
+
+.switchOn .toggleThumb {
+    background: var(--primary);
+    box-shadow: 0 0 20px var(--primary-glow);
+    transform: translateX(70px);
+}
+
+/* Radar Pulse Animations */
+.ringContainer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.active .ringContainer {
+    opacity: 1;
+}
+
+.pulseRing,
+.pulseRingDelayed {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 1px solid var(--primary);
+    opacity: 0;
+}
+
+.active .pulseRing {
+    animation: radar 3s linear infinite;
+}
+
+.active .pulseRingDelayed {
+    animation: radar 3s linear infinite 1.5s;
+}
+
+@keyframes radar {
+    0% {
+        width: 200px;
+        height: 200px;
+        opacity: 0.5;
+        border-width: 2px;
+    }
+
+    100% {
+        width: 800px;
+        height: 800px;
+        opacity: 0;
+        border-width: 1px;
+    }
+}
