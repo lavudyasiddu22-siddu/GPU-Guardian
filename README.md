@@ -1,81 +1,85 @@
 # 🛡️ GPU Guardian
 
-An AI-driven telemetry and performance optimization platform for your GPU and hardware. GPU Guardian monitors your hardware components in real-time, visualizes the telemetry data on a beautiful dashboard, and allows you to apply ML-driven auto-tuning profiles to optimize thermals and power consumption.
+<p align="center">
+  <b>The ultimate AI-driven hardware telemetry and performance optimization platform.</b>
+</p>
 
-## 🌟 Features
+<p align="center">
+  <img src="https://img.shields.io/badge/status-active-success.svg" alt="Status">
+  <img src="https://img.shields.io/badge/version-1.0.0-blue.svg" alt="Version">
+  <img src="https://img.shields.io/github/license/lavudyasiddu22-siddu/GPU-Guardian?color=red" alt="License">
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg" alt="Platform">
+</p>
 
-- **Real-Time Hardware Telemetry**: Monitors native OS hardware metrics including GPU Temperature, Core Clock, Memory Clock, Fan Speed, Power Limit, and CPU Usage.
-- **Cross-Platform Compatibility**: Supports native hardware polling on Windows (WMI), macOS (Apple Silicon / system_profiler), and Linux (sysfs/lspci), as well as NVIDIA GPUs via `nvidia-smi`.
-- **Beautiful Dashboard**: Designed with Next.js and Tailwind, packaged as a cross-platform desktop app using Electron. Real-time graphs powered by Chart.js.
-- **AI-Driven Auto-Tuning**: Includes Gemini API integration and an automated ML tuning profile that adjusts fan speeds and core clocks to prevent thermal throttling.
-- **Session Tracking**: Tracks thermal spikes, calculates estimated power savings in Watts, and maintains a comprehensive history of monitoring sessions.
+---
+
+## 🚀 Overview
+
+**GPU Guardian** is a high-performance, AI-driven telemetry and hardware optimization platform. It provides real-time monitoring and intelligent tuning for GPUs and other hardware components, ensuring peak performance while maintaining thermal efficiency.
+
+By combining low-level hardware polling with modern web technologies and AI models (Gemini), GPU Guardian offers a seamless desktop experience for power users and developers who need granular control over their system's telemetry.
+
+## ✨ Core Features
+
+*   **📡 Precision Telemetry**: Real-time polling of GPU Temp, Core/Memory Clocks, Fan Speed, and Power Draw.
+*   **🤖 AI Auto-Tuning**: Integration with Gemini AI to generate and apply intelligent performance profiles.
+*   **💻 Cross-Platform**: Native support for **WMI** (Windows), **system_profiler** (macOS), and **sysfs** (Linux).
+*   **📊 Dynamic Visualizations**: Beautiful, real-time charts using React-Chartjs-2 for deep performance analysis.
+*   **🔋 Efficiency Tracking**: Monitor thermal spikes and calculate estimated power savings in real-time.
+*   **🛠️ Session History**: Comprehensive logging of hardware performance over time.
 
 ## 🏗️ Architecture
 
-GPU Guardian is divided into three main components:
+GPU Guardian is built as a distributed telemetry system:
 
-### 1. 🖥️ Frontend (Electron + Next.js)
-The visual dashboard where you can monitor your hardware stats.
-- Built with **Next.js 16**, **React 19**, and **Electron**.
-- Uses **Socket.io-client** to stream data from the backend.
-- Incorporates **Firebase** and **Google Generative AI**.
-- Charts rendered beautifully using **React-Chartjs-2**.
+1.  **Next.js & Electron Frontend**: The visual control center, delivering a premium desktop application experience.
+2.  **Node.js Backend**: A central Socket.io server that aggregates data from multiple agents and handles AI integrations.
+3.  **Python Telemetry Agent**: A lightweight background daemon (`guardian.py`) that performs high-frequency hardware polling with minimal system overhead.
 
-### 2. 📡 Backend (Node.js + Express)
-The central telemetry server that bridges the Python Agent & the Frontend.
-- Built with **Express** and **Socket.io**.
-- Runs a WebSocket server on port `4000` to stream real-time telemetry natively to connected clients.
-- Maintains session tracking, logs thermal anomalies, and coordinates agent commands.
+---
 
-### 3. 🤖 Python Agent (`guardian.py`)
-A lightweight background daemon designed to read hardware data with minimal overhead.
-- Utilizes `psutil` and native OS subprocesses (`nvidia-smi`, `system_profiler`, WMI).
-- Connects to the backend via `python-socketio`.
-- Dynamically responds to commands (like `enable_auto_tuning`) to simulate or apply cooling profiles.
+## 🛠️ Quick Start
 
-## 🚀 Getting Started
-
-### Prerequisites
-- [Node.js](https://nodejs.org/) (v18+)
-- [Python 3.8+](https://www.python.org/)
-- Optional: NVIDIA Drivers & `nvidia-smi` (if using an NVIDIA GPU on Windows/Linux)
-
-### 1. Start the Backend Server
+### 1. Backend Server
 ```bash
 cd backend
 npm install
 node server.js
 ```
-*The backend will run on `http://localhost:4000`.*
 
-### 2. Run the Telemetry Agent
-In a new terminal:
+### 2. Telemetry Agent
 ```bash
 cd agent
-python3 -m venv venv
-source venv/bin/activate  # On Windows use: venv\Scripts\activate
-pip install -r requirements.txt # Or install python-socketio psutil manually
+# Recommended: Create a virtual environment
+python3 -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
 python guardian.py
 ```
-*The agent will immediately start streaming your local hardware metrics to the backend.*
 
-### 3. Launch the Frontend Dashboard
-In another terminal:
+### 3. Frontend Dashboard
 ```bash
 cd frontend
 npm install
-npm run dev
-# Or to run as an Electron Desktop App:
-npm run electron-dev
+npm run dev # or npm run electron-dev for the desktop app
 ```
-*Open `http://localhost:3000` in your browser, or let the Electron app launch automatically.*
 
-## 💻 Tech Stack
-- **Frontend**: Next.js, React, Electron, Chart.js, TailwindCSS
-- **Backend**: Node.js, Express.js, Socket.io
-- **Agent**: Python (Socket.io, psutil)
-- **AI Integration**: Google Generative AI (Gemini)
-- **Database**: Firebase
+---
 
-## 📜 License
-This project is open-source and available under the MIT License.
+## 🧪 Tech Stack
+
+| Layer | Tools |
+| :--- | :--- |
+| **Frontend** | React 19, Next.js 16, Electron, TailwindCSS, Chart.js |
+| **Backend** | Node.js, Express, Socket.io, Firebase |
+| **Telemetry Agent** | Python, psutil, python-socketio |
+| **AI Insights** | Google Gemini (Generative AI) |
+
+---
+
+<p align="center">
+  Developed with ❤️ by <a href="https://github.com/lavudyasiddu22-siddu">lavudyasiddu22-siddu</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/lavudyasiddu22-siddu/GPU-Guardian/stargazers">⭐ Star us on GitHub!</a>
+</p>
